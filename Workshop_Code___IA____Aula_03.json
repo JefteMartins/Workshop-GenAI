@@ -1,0 +1,346 @@
+{
+  "name": "Workshop Code & IA }| Aula 03",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "9e9b065a-5087-48cc-a9f8-f261b09de2ca",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -480,
+        -220
+      ],
+      "id": "8401e632-8672-46f7-a126-7e662c052b9e",
+      "name": "Webhook",
+      "webhookId": "9e9b065a-5087-48cc-a9f8-f261b09de2ca"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        180,
+        -220
+      ],
+      "id": "dcf2081a-4996-4f2f-8112-6314d4a4f52b",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $('Webhook').first().json.body;\n\nreturn data.map(item => ({ json: item }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -40,
+        -220
+      ],
+      "id": "f87f2a04-dc70-4a84-9331-ae65e5652186",
+      "name": "Code"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.elevenlabs.io/v1/text-to-speech/4YYIPFl9wE5c4L2eu2Gb",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "xi-api-key",
+              "value": "API_KEY"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "text",
+              "value": "Como o período começou e terminou politicamente e qual o legado institucional das reformas?"
+            },
+            {
+              "name": "model_id",
+              "value": "eleven_multilingual_v2"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        620,
+        -220
+      ],
+      "id": "3a17ffe6-e1e5-4c41-8186-f041bdb80253",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "operation": "upload",
+        "bucketName": "workshopcodeiav1",
+        "fileName": "={{ $json.data }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.awsS3",
+      "typeVersion": 2,
+      "position": [
+        840,
+        -145
+      ],
+      "id": "1467020d-1f6f-4fcb-addf-f3c8831c8d81",
+      "name": "AWS S3",
+      "credentials": {
+        "aws": {
+          "id": "TzyOs3kO8gN9nQev",
+          "name": "AWS account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "action": "generate"
+      },
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "position": [
+        400,
+        -220
+      ],
+      "id": "c1bf67c5-be8b-4617-9cd6-e7c05b747db4",
+      "name": "Crypto"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "4160015e-9721-4258-bfd1-5a67f646d419",
+              "name": "s3_urls",
+              "value": "[]",
+              "type": "array"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -260,
+        -220
+      ],
+      "id": "823616af-bba6-4c7e-a1a2-837be675bacc",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\n\n// Extract just the Location values\nconst urls = items.map(item => item.json.Location);\n\n// Return a single object with s3_urls as a string array\nreturn [\n  {\n    json: {\n      s3_urls: urls\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        400,
+        -520
+      ],
+      "id": "569e91ce-3be2-4b57-9ccf-8fff262c1385",
+      "name": "Code1"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json.s3_urls }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.3,
+      "position": [
+        620,
+        -420
+      ],
+      "id": "140a2ad7-8893-4b58-a02a-33bc75e8d1eb",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.z-api.io/instances/INSTANCE_ID/token/SECRET_TOKEN/send-audio",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Client-Token",
+              "value": "CLIENT_TOKEN"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "phone",
+              "value": "5511958509411"
+            },
+            {
+              "name": "audio",
+              "value": "={{ $json.data }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        840,
+        -620
+      ],
+      "id": "736b6b74-7de1-4aeb-85ef-d4abc3023784",
+      "name": "Z-API"
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $input.first().json.s3_urls[0]\n\nreturn [\n  {\n    json: {\n      data: data\n    }\n  }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        620,
+        -620
+      ],
+      "id": "663693e7-266a-4f21-83fa-d60169bb9f58",
+      "name": "Code2"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Code1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Crypto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "AWS S3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AWS S3": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Crypto": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code1": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Code2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code2": {
+      "main": [
+        [
+          {
+            "node": "Z-API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "0d80b153-6e83-4fcb-935e-3a886d5fcde2",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "1bb04bbc46c55384be993242d6c1ca74e29365ac253357c2574b7ff82bc45c88"
+  },
+  "id": "b9b2sgi88esQz2h1",
+  "tags": []
+}

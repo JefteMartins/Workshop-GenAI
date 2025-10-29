@@ -1,0 +1,53 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Jefte\\WorkShopIA\\Aula 3\\notes-wise-backend-pos-encontro-03\\notes-wise-backend-pos-encontro-03\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{3E57A796-03AF-49CD-AE55-950DDA163A97}|NotesWise.API\\NotesWise.API.csproj|c:\\jefte\\workshopia\\aula 3\\notes-wise-backend-pos-encontro-03\\notes-wise-backend-pos-encontro-03\\noteswise.api\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{3E57A796-03AF-49CD-AE55-950DDA163A97}|NotesWise.API\\NotesWise.API.csproj|solutionrelative:noteswise.api\\properties\\launchsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{3E57A796-03AF-49CD-AE55-950DDA163A97}|NotesWise.API\\NotesWise.API.csproj|c:\\jefte\\workshopia\\aula 3\\notes-wise-backend-pos-encontro-03\\notes-wise-backend-pos-encontro-03\\noteswise.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{3E57A796-03AF-49CD-AE55-950DDA163A97}|NotesWise.API\\NotesWise.API.csproj|solutionrelative:noteswise.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "launchSettings.json",
+              "DocumentMoniker": "C:\\Jefte\\WorkShopIA\\Aula 3\\notes-wise-backend-pos-encontro-03\\notes-wise-backend-pos-encontro-03\\NotesWise.API\\Properties\\launchSettings.json",
+              "RelativeDocumentMoniker": "NotesWise.API\\Properties\\launchSettings.json",
+              "ToolTip": "C:\\Jefte\\WorkShopIA\\Aula 3\\notes-wise-backend-pos-encontro-03\\notes-wise-backend-pos-encontro-03\\NotesWise.API\\Properties\\launchSettings.json",
+              "RelativeToolTip": "NotesWise.API\\Properties\\launchSettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-09-14T22:25:14.709Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Jefte\\WorkShopIA\\Aula 3\\notes-wise-backend-pos-encontro-03\\notes-wise-backend-pos-encontro-03\\NotesWise.API\\appsettings.json",
+              "RelativeDocumentMoniker": "NotesWise.API\\appsettings.json",
+              "ToolTip": "C:\\Jefte\\WorkShopIA\\Aula 3\\notes-wise-backend-pos-encontro-03\\notes-wise-backend-pos-encontro-03\\NotesWise.API\\appsettings.json",
+              "RelativeToolTip": "NotesWise.API\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-09-14T22:25:13.52Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

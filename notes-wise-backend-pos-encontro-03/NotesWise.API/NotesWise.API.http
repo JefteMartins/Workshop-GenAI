@@ -1,0 +1,125 @@
+@NotesWiseAPIHostAddress = http://localhost:5181
+@supabaseToken = TRf0nivFLWibttBVM7RyGxZqlxpLpOeiSIlYiMg/T/xZfEYzKzkG2YeAoRm+epAGWAb8+iscyiH19OlB7K/VSw==
+@categoryId = 
+@noteId = 
+@flashcardId = 
+
+### Health Check
+GET {{NotesWiseAPIHostAddress}}/health
+
+### Get Categories
+GET {{NotesWiseAPIHostAddress}}/api/categories
+Authorization: Bearer {{supabaseToken}}
+
+### Create Category
+POST {{NotesWiseAPIHostAddress}}/api/categories
+Authorization: Bearer {{supabaseToken}}
+Content-Type: application/json
+
+{
+  "name": "Work Notes",
+  "color": "#3b82f6"
+}
+
+### Update Category
+PUT {{NotesWiseAPIHostAddress}}/api/categories/{{categoryId}}
+Authorization: Bearer {{supabaseToken}}
+Content-Type: application/json
+
+{
+  "name": "Updated Work Notes",
+  "color": "#ef4444"
+}
+
+### Delete Category
+DELETE {{NotesWiseAPIHostAddress}}/api/categories/{{categoryId}}
+Authorization: Bearer {{supabaseToken}}
+
+### Get Notes
+GET {{NotesWiseAPIHostAddress}}/api/notes
+Authorization: Bearer {{supabaseToken}}
+
+### Get Notes by Category
+GET {{NotesWiseAPIHostAddress}}/api/notes?categoryId={{categoryId}}
+Authorization: Bearer {{supabaseToken}}
+
+### Get Specific Note
+GET {{NotesWiseAPIHostAddress}}/api/notes/{{noteId}}
+Authorization: Bearer {{supabaseToken}}
+
+### Create Note
+POST {{NotesWiseAPIHostAddress}}/api/notes
+Authorization: Bearer {{supabaseToken}}
+Content-Type: application/json
+
+{
+  "title": "My First Note",
+  "content": "This is the content of my note with **markdown** support.",
+  "summary": "A brief summary of the note",
+  "categoryId": "{{categoryId}}"
+}
+
+### Update Note
+PUT {{NotesWiseAPIHostAddress}}/api/notes/{{noteId}}
+Authorization: Bearer {{supabaseToken}}
+Content-Type: application/json
+
+{
+  "title": "Updated Note Title",
+  "content": "Updated content with more information.",
+  "summary": "Updated summary"
+}
+
+### Delete Note
+DELETE {{NotesWiseAPIHostAddress}}/api/notes/{{noteId}}
+Authorization: Bearer {{supabaseToken}}
+
+### Get All Flashcards
+GET {{NotesWiseAPIHostAddress}}/api/flashcards
+Authorization: Bearer {{supabaseToken}}
+
+### Get Flashcards for Note
+GET {{NotesWiseAPIHostAddress}}/api/notes/{{noteId}}/flashcards
+Authorization: Bearer {{supabaseToken}}
+
+### Create Flashcards for Note
+POST {{NotesWiseAPIHostAddress}}/api/notes/{{noteId}}/flashcards
+Authorization: Bearer {{supabaseToken}}
+Content-Type: application/json
+
+{
+  "flashcards": [
+    {
+      "question": "What is the main topic of this note?",
+      "answer": "The main topic is about API development with .NET"
+    },
+    {
+      "question": "What database are we using?",
+      "answer": "We are using in-memory storage for this implementation"
+    }
+  ]
+}
+
+### Delete Flashcard
+DELETE {{NotesWiseAPIHostAddress}}/api/flashcards/{{flashcardId}}
+Authorization: Bearer {{supabaseToken}}
+
+### Generate Audio
+
+POST {{NotesWiseAPIHostAddress}}/api/ai/generate-audio
+Content-Type: application/json
+
+{
+  "text": "Luis é moh gente boa.",
+  "voice": "burt"
+}
+
+### Generate Flashcards
+
+POST {{NotesWiseAPIHostAddress}}/api/ai/generate-flashcards
+Content-Type: application/json
+
+{
+  "content": "O Exército Brasileiro na Primeira República (1889 - 1930) era uma de várias forças militares terrestres presentes no Brasil, representando o governo federal, enquanto os estados e chefes locais possuíam as Forças Públicas (pequenos exércitos estaduais) e forças irregulares como os batalhões patrióticos. O período foi inaugurado e encerrado com intervenções políticas do Exército, a Proclamação da República e Revolução de 1930, e marcado por sua participação em diversos conflitos internos.[a] Profundas reformas do Exército, inspiradas no padrão europeu e na competição com o Exército Argentino, aumentaram suas capacidades tanto para a guerra quanto para a participação na sociedade nacional. A função do Exército era dupla, de defesa externa e manutenção da ordem interna, o que se refletia na sua distribuição, concentrada no Rio Grande do Sul e na capital federal no Rio de Janeiro. Ao início da República o Exército era uma força pequena, de menos de 15 mil homens,[b] organizada em pequenos batalhões ou forças equivalentes isoladas, sem unidades maiores permanentes. A mobilização era difícil. Os soldados eram incorporados pelo voluntariado ou recrutamento forçado, não tinham rotina de preparo militar e serviam por longas carreiras profissionais, sem incorporação a uma reserva.[c] Os oficiais tinham instrução acadêmica de teor civil na Escola Militar da Praia Vermelha (EMPV), os científicos, ou pouca ou nenhuma instrução, os tarimbeiros.[d] Na violenta década de 1890, essa força exibiu péssimo desempenho em campanhas como a Guerra de Canudos, motivando reformas implantadas por sucessivas administrações no Ministério da Guerra a partir da virada do século. O Estado-Maior do Exército (EME) foi criado em 1899 para servir de órgão de cúpula. O Exército Imperial Alemão tornou-se a principal influência externa em 1908, na administração de Hermes da Fonseca no Ministério da Guerra. Os Jovens Turcos, oficiais enviados para estagiar na Alemanha, lançaram um movimento por reformas militares. Até 1921 foi construída uma ordem de batalha moderna, com regiões militares, regimentos, brigadas e divisões, embora muitas unidades não chegassem a ser constituídas, ou existissem desfalcadas.[e] Novos armamentos alemães equiparam a tropa. O serviço militar obrigatório foi instituído através da Lei do Sorteio, mas somente durante a Primeira Guerra Mundial, quando a importância das Forças Armadas aumentou, foi possível implementá-lo em 1916. Através da rotação de levas anuais de conscritos, foi possível um aumento constante do efetivo, que chegava a até 50 mil homens em 1930.[f] A influência alemã deu lugar à Missão Militar Francesa, contratada em 1919.[g] Os sargentos ganharam importância à frente das novas unidades táticas, os grupos de combate,[h] e o Exército adquiriu seus primeiros blindados e aviões. Quase todo o equipamento era importado, pois a indústria bélica era inexpressiva. Nos anos 1920 já havia surgido uma nova geração de oficiais, profissionalizada na Escola Militar do Realengo, sucessora da EMPV. A progressão de carreira passou a depender de escolas novas ou reformadas como as de Aperfeiçoamento e Estado-Maior. As autoridades militares esperavam que as reformas produzissem oficiais mais leais à hierarquia, mas o resultado foram as revoltas tenentistas do baixo oficialato. A longo prazo, o fortalecimento da cúpula do Exército e a expansão do conceito de defesa nacional, iniciados nesse período, permitiram as intervenções militares de generais ocorridas mais tarde na história brasileira, como o golpe de Estado de 1937.[i]"
+}
+

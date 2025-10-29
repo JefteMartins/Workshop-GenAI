@@ -1,0 +1,247 @@
+{
+  "name": "Workshop Code & IA AO VIVO",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "0fb92268-7380-4198-92b4-eaab0d51b05f",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -340,
+        -60
+      ],
+      "id": "165809d1-2b64-42a6-955c-d616338f296f",
+      "name": "Webhook",
+      "webhookId": "0fb92268-7380-4198-92b4-eaab0d51b05f"
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $input.first().json.body\n\nreturn data.map(item => ({ json: item }))"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -120,
+        -60
+      ],
+      "id": "244732c0-9866-4a6e-bbb1-41b7e6afe752",
+      "name": "Code"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        100,
+        -60
+      ],
+      "id": "0ae075be-5c67-4cce-a534-4710697236e5",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "action": "generate",
+        "dataPropertyName": "file_name"
+      },
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 1,
+      "position": [
+        320,
+        -60
+      ],
+      "id": "82979dbc-02c6-4793-86ad-9f788aa0f5c0",
+      "name": "Crypto"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.elevenlabs.io/v1/text-to-speech/4YYIPFl9wE5c4L2eu2Gb",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "xi-api-key",
+              "value": "sk_e320362daf3146dc755513829652fdb6bcf08414622bf356"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "text",
+              "value": "={{ $json.question }}"
+            },
+            {
+              "name": "model_id",
+              "value": "eleven_multilingual_v2"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        540,
+        -60
+      ],
+      "id": "82dd65cd-e587-4de0-94ed-cca90e690486",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "operation": "upload",
+        "bucketName": "workshopcodeiav1",
+        "fileName": "={{ $('Crypto').item.json.file_name }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.awsS3",
+      "typeVersion": 2,
+      "position": [
+        760,
+        15
+      ],
+      "id": "d14354ca-076f-4655-9917-40b64d17acf3",
+      "name": "AWS S3",
+      "credentials": {
+        "aws": {
+          "id": "TzyOs3kO8gN9nQev",
+          "name": "AWS account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\n\nconst urls = items.map(item => item.json.Location)\n\nreturn [\n  {\n    json: {\n      s3_urls: urls\n    }\n  }\n]\n\n\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        320,
+        -260
+      ],
+      "id": "c1cbc501-7569-4b2a-93a9-c1182d09af0d",
+      "name": "Code1"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json.s3_urls }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.3,
+      "position": [
+        540,
+        -260
+      ],
+      "id": "98aec315-4eaa-4b58-9c22-4dceb01e330b",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Code",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Code1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Crypto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Crypto": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "AWS S3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AWS S3": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code1": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "0412712d-c872-4b79-a549-32fd44a8d4b2",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "1bb04bbc46c55384be993242d6c1ca74e29365ac253357c2574b7ff82bc45c88"
+  },
+  "id": "w56MEWgrrrpO5RaU",
+  "tags": []
+}
